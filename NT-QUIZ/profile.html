@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#2563eb"><title>NT QUIZ — Profil</title><link rel="stylesheet" href="style.css">
+<style>
+.profile-page{max-width:850px;margin:0 auto;padding:48px 22px 80px}
+.profile-head{margin-bottom:28px}.profile-head h1{font:800 clamp(32px,5vw,44px) Manrope;letter-spacing:-1.5px;margin:12px 0}
+.profile-head p{color:var(--muted);line-height:1.7}
+.profile-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:var(--shadow);margin-bottom:18px}
+.profile-top{display:flex;align-items:center;gap:16px}.profile-icon{width:64px;height:64px;border-radius:20px;background:#eef4ff;display:grid;place-items:center;font-size:30px}
+.profile-top h2{font:800 21px Manrope;margin:0 0 5px}.subtle{color:var(--muted);font-size:13px}
+.profile-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px}
+.stat{background:#f7f9fd;border-radius:13px;padding:16px}.stat b{display:block;font:800 23px Manrope;color:var(--blue)}.stat span{font-size:12px;color:var(--muted)}
+.profile-form{display:grid;gap:12px;margin-top:18px}.profile-form label{font-weight:700;font-size:13px}
+.profile-form input{width:100%;padding:13px;border:1px solid var(--line);border-radius:10px;font:inherit}
+.info{font-size:12px;line-height:1.7;color:var(--muted);background:#f7f9fd;border:1px solid var(--line);padding:15px;border-radius:12px}
+@media(max-width:560px){.profile-stats{grid-template-columns:1fr}.profile-card{padding:20px}}
+</style></head>
+<body>
+<header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">N</span><span>NT <b>QUIZ</b></span></a><a class="back" href="index.html">← Bosh sahifa</a></header>
+<main class="profile-page">
+<section class="profile-head"><span class="eyebrow">SHAXSIY KABINET</span><h1>Mening profilim</h1><p>NT QUIZ'dagi o‘quv faoliyatingiz va natijalaringiz uchun shaxsiy sahifa.</p></section>
+<section class="profile-card">
+<div class="profile-top"><div class="profile-icon">👤</div><div><h2 id="displayName">Mehmon foydalanuvchi</h2><span class="subtle" id="accountState">Demo profil · hisob ochilmagan</span></div></div>
+<a class="btn btn-primary" style="margin-top:18px" href="auth.html">Kirish / Ro‘yxatdan o‘tish →</a>
+<div class="profile-stats"><div class="stat"><b>0 XP</b><span>Jami tajriba</span></div><div class="stat"><b>0</b><span>Yechilgan testlar</span></div><div class="stat"><b>FREE</b><span>Obuna turi</span></div></div>
+</section>
+<section class="profile-card"><h2 style="font:800 20px Manrope;margin-bottom:6px">Profil nomi</h2><p class="subtle">Hozircha bu nom faqat shu brauzerda saqlanadi.</p>
+<form class="profile-form" id="profileForm"><label for="nickname">Ko‘rinadigan ism</label><input id="nickname" maxlength="30" placeholder="Ismingizni kiriting" autocomplete="nickname"><button class="btn btn-primary" type="submit">Ismni saqlash</button></form>
+</section>
+<p class="info"><strong>Muhim:</strong> Bu foydalanuvchi kabinetining dastlabki ko‘rinishi. Hozircha haqiqiy ro‘yxatdan o‘tish, login/parol, bulutda saqlash va qurilmalararo sinxronlash mavjud emas. Xavfsiz hisob tizimi keyingi bosqichda server orqali ulanadi. Bu sahifaga parol yoki maxfiy ma’lumot kiritmang.</p>
+</main>
+<script>
+const key="ntQuizDisplayName";
+const input=document.getElementById("nickname");
+const title=document.getElementById("displayName");
+const saved=localStorage.getItem(key);
+if(saved){input.value=saved;title.textContent=saved;}
+document.getElementById("profileForm").addEventListener("submit",function(e){
+e.preventDefault();const name=input.value.trim();if(!name){title.textContent="Mehmon foydalanuvchi";localStorage.removeItem(key);return;}
+localStorage.setItem(key,name);title.textContent=name;
+});
+</script>
+</body></html>

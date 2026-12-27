@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2563eb">
+  <meta name="description" content="NT QUIZ — bilimni sinash va rivojlantirish platformasi.">
+  <title>NT QUIZ — Bilimingizni sinang</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="NT QUIZ bosh sahifa"><span class="brand-mark">N</span><span>NT <b>QUIZ</b></span></a>
+    <nav class="nav-links"><a href="#tests" data-i18n="navTests">Testlar</a><a href="#leaderboard" data-i18n="navRank">Reyting</a><a href="#pro">PRO</a></nav>
+    <div class="top-actions">
+      <select id="language" aria-label="Language"><option value="uz">UZ</option><option value="en">EN</option><option value="ru">RU</option></select>
+      <button class="avatar" id="profileBtn" aria-label="Profil">👤</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow" data-i18n="heroEyebrow">BILIMINGIZNI SINAB KO‘RING</span>
+        <h1 data-i18n="heroTitle">Bilim — eng kuchli <span>ustunligingiz.</span></h1>
+        <p data-i18n="heroText">Qiziqarli testlar yeching, natijalaringizni kuzating va har kuni yangi bilim oling.</p>
+        <a class="btn btn-primary" href="#tests" data-i18n="startNow">Testni boshlash <span>→</span></a>
+        <div class="hero-note"><span class="dot"></span><span data-i18n="heroNote">Bepul testlar bilan hoziroq boshlang</span></div>
+      </div>
+      <div class="hero-art" aria-hidden="true"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="quiz-card"><div class="quiz-card-top"><span>NT QUIZ</span><span class="live-pill">● LIVE</span></div><div class="mini-icon">🧠</div><h3 data-i18n="dailyChallenge">Kun savoli</h3><p data-i18n="sampleQuestion">Quyosh tizimidagi eng katta sayyora qaysi?</p><div class="answer answer-active">A. Yupiter <span>✓</span></div><div class="answer">B. Saturn</div><div class="answer">C. Mars</div><div class="progress"><i></i></div></div><div class="floating-score">⭐  +120 XP</div></div>
+    </section>
+
+    <section class="stats">
+      <div><strong>3</strong><span data-i18n="languages">Til</span></div><div><strong>24/7</strong><span data-i18n="available">Doim ochiq</span></div><div><strong>∞</strong><span data-i18n="learning">O‘rganish imkoniyati</span></div>
+    </section>
+
+    <section class="section" id="tests">
+      <div class="section-heading"><div><span class="eyebrow" data-i18n="discover">O‘RGANISHNI BOSHLANG</span><h2 data-i18n="popularTests">Mashhur testlar</h2><p data-i18n="chooseTopic">O‘zingizga yoqqan yo‘nalishni tanlang.</p></div><span class="section-tag">NT QUIZ</span></div>
+      <div class="category-grid" id="categoryGrid">
+        <button class="category-card" data-category="general"><span class="category-icon blue">🌍</span><b data-i18n="general">Umumiy bilim</b><small data-i18n="generalDesc">Dunyo va kundalik bilimlar</small><span class="card-arrow">↗</span></button>
+        <button class="category-card" data-category="science"><span class="category-icon purple">🔬</span><b data-i18n="science">Fan va texnologiya</b><small data-i18n="scienceDesc">Ilm-fan olamiga sayohat</small><span class="card-arrow">↗</span></button>
+        <button class="category-card" data-category="math"><span class="category-icon orange">➗</span><b data-i18n="math">Matematika</b><small data-i18n="mathDesc">Mantiq va hisob-kitob</small><span class="card-arrow">↗</span></button>
+        <button class="category-card" data-category="english"><span class="category-icon green">🔤</span><b data-i18n="english">Ingliz tili</b><small data-i18n="englishDesc">So‘z boyligi va grammatika</small><span class="card-arrow">↗</span></button>
+      </div>
+    </section>
+
+    <section class="pro-banner" id="pro"><div><span class="pro-label">✦ NT QUIZ PRO</span><h2 data-i18n="proTitle">Bilimingizni keyingi bosqichga olib chiqing.</h2><p data-i18n="proText">Maxsus testlar va kengaytirilgan mashq imkoniyatlari.</p><ul><li data-i18n="proFeature1">PRO testlar to‘plami</li><li data-i18n="proFeature2">Batafsil natijalar va statistika</li><li data-i18n="proFeature3">Cheksiz mashq imkoniyati</li></ul><a class="btn btn-light" href="pro.html" data-i18n="discoverPro">PRO bilan tanishish →</a></div><div class="pro-star">✦</div></section>
+
+    <section class="section leaderboard" id="leaderboard"><div class="section-heading"><div><span class="eyebrow" data-i18n="community">HAMJAMIYAT</span><h2 data-i18n="topLearners">Haftaning yetakchilari</h2><p data-i18n="leaderDesc">Namunaviy reyting — haqiqiy foydalanuvchilar qo‘shilganda yangilanadi.</p></div></div><div class="leader-list"><div class="leader-row"><span class="rank">01</span><span class="leader-avatar">🦊</span><b>QuizMaster</b><span class="xp">2 450 XP</span></div><div class="leader-row"><span class="rank">02</span><span class="leader-avatar">🚀</span><b>BrainPower</b><span class="xp">2 180 XP</span></div><div class="leader-row"><span class="rank">03</span><span class="leader-avatar">🌟</span><b>SmartLearner</b><span class="xp">1 960 XP</span></div></div></section>
+  </main>
+
+  <footer><a class="brand" href="#"><span class="brand-mark">N</span><span>NT <b>QUIZ</b></span></a><span data-i18n="footerText">Bilim sari birga!</span><small>© <span id="year"></span> NT QUIZ</small></footer>
+
+  <div class="modal hidden" id="quizModal" role="dialog" aria-modal="true" aria-labelledby="quizTitle"><div class="modal-panel"><button class="modal-close" id="closeQuiz" aria-label="Close">×</button><div class="eyebrow" id="quizCategory">NT QUIZ</div><div class="quiz-meta"><span id="questionCount">1 / 3</span><span id="scoreLabel">0 XP</span></div><div class="quiz-progress"><i id="quizProgress"></i></div><h2 id="quizTitle">Savol</h2><div class="quiz-options" id="quizOptions"></div><p class="quiz-feedback" id="quizFeedback" aria-live="polite"></p><button class="btn btn-primary full-width" id="nextQuestion" disabled data-i18n="next">Keyingi savol →</button></div></div>
+  <div class="toast hidden" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>

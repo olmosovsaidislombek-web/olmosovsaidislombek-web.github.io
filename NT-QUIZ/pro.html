@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2563eb">
+  <meta name="description" content="NT QUIZ PRO — bilim olishning yangi bosqichi.">
+  <title>NT QUIZ PRO</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .pro-page{max-width:1050px;margin:0 auto;padding:64px 24px 90px}
+    .pro-hero{text-align:center;max-width:720px;margin:0 auto 42px}
+    .pro-hero h1{font:800 clamp(38px,6vw,58px)/1.1 Manrope,sans-serif;letter-spacing:-2px;margin:16px 0}
+    .pro-hero h1 span{color:var(--blue)}
+    .pro-hero p{color:var(--muted);line-height:1.8}
+    .plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:760px;margin:0 auto}
+    .plan{border:1px solid var(--line);border-radius:20px;padding:28px;background:#fff;box-shadow:var(--shadow)}
+    .plan.featured{border:2px solid var(--blue);position:relative}
+    .plan h2{font:800 23px Manrope;margin:10px 0}
+    .plan .price{font:800 34px Manrope;margin:18px 0 5px}
+    .plan .muted{color:var(--muted);font-size:13px}
+    .plan ul{padding:0;list-style:none;display:grid;gap:12px;margin:25px 0}
+    .plan li{font-size:14px}.plan li:before{content:"✓";color:#16a779;font-weight:900;margin-right:10px}
+    .plan button{width:100%}
+    .soon{display:inline-block;padding:6px 10px;border-radius:20px;background:#eef4ff;color:var(--blue);font-size:11px;font-weight:800}
+    .notice{max-width:760px;margin:22px auto 0;padding:16px 18px;background:#f7f9fd;border:1px solid var(--line);border-radius:14px;color:var(--muted);font-size:12px;line-height:1.7}
+    .back{display:inline-block;color:var(--blue);font-weight:700;font-size:13px;margin-bottom:25px}
+    @media(max-width:650px){.plans{grid-template-columns:1fr}.pro-page{padding-top:35px}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-mark">N</span><span>NT <b>QUIZ</b></span></a>
+    <a class="back" href="index.html">← Bosh sahifaga qaytish</a>
+  </header>
+  <main class="pro-page">
+    <section class="pro-hero">
+      <span class="eyebrow">✦ NT QUIZ PREMIUM</span>
+      <h1>Bilimingizni <span>keyingi bosqichga</span> olib chiqing.</h1>
+      <p>Ko‘proq mashq, chuqurroq tahlil va maxsus testlar. NT QUIZ PRO imkoniyatlari ustida ishlayapmiz.</p>
+    </section>
+    <section class="plans" aria-label="Obuna rejalari">
+      <article class="plan">
+        <span class="soon">BEPUL</span>
+        <h2>NT QUIZ Free</h2>
+        <div class="price">0 so‘m</div>
+        <div class="muted">Har doim bepul</div>
+        <ul>
+          <li>Asosiy test kategoriyalari</li>
+          <li>O‘zbek, ingliz va rus tillari</li>
+          <li>Test yakunida XP natijasi</li>
+        </ul>
+        <a class="btn btn-primary" href="index.html#tests">Testlarni boshlash →</a>
+      </article>
+      <article class="plan featured">
+        <span class="soon">YANGI IMKONIYATLAR</span>
+        <h2>NT QUIZ PRO</h2>
+        <div class="price">49 900 so‘m</div>
+        <div class="muted">1 yil uchun · yillik obuna</div>
+        <ul>
+          <li>Maxsus PRO testlar</li>
+          <li>Batafsil natijalar va statistika</li>
+          <li>Shaxsiy o‘quv rivojlanish tarixi</li>
+          <li>Qo‘shimcha mashq imkoniyatlari</li>
+        </ul>
+        <button class="btn btn-primary" id="notifyBtn" type="button">PRO haqida ma’lumot</button>
+      </article>
+    </section>
+    <p class="notice"><strong>Eslatma:</strong> PRO obunasi narxi 1 yil uchun 49 900 so‘m etib belgilandi. Obuna va to‘lovlar hali ishga tushmagan; bu hozircha narx ko‘rsatilgan tanishtiruv sahifasi. To‘lov tizimi xavfsiz server va to‘lov provayderi ulangandan keyin faollashtiriladi. Xaridni ota-ona yoki vasiy bilan birga amalga oshiring.</p>
+  </main>
+  <script>
+    const notifyButton=document.getElementById("notifyBtn");
+    if(notifyButton){notifyButton.addEventListener("click",function(){
+      alert("NT QUIZ PRO: 49 900 so‘m / 1 yil. To‘lov tizimi hali ulanmagan, shu sababli obunani hozircha xarid qilib bo‘lmaydi.");
+    });}
+  </script>
+</body>
+</html>

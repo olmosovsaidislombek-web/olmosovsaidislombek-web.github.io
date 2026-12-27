@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#2563eb"><title>NT QUIZ — Hisobga kirish</title><link rel="stylesheet" href="style.css">
+<style>
+.auth-wrap{max-width:480px;margin:55px auto;padding:0 20px 70px}.auth-card{border:1px solid var(--line);border-radius:20px;padding:28px;background:white;box-shadow:var(--shadow)}.auth-card h1{font:800 30px Manrope;letter-spacing:-1px;margin:10px 0}.auth-card>p{color:var(--muted);font-size:14px;line-height:1.6}.auth-tabs{display:grid;grid-template-columns:1fr 1fr;background:#f1f5fb;padding:5px;border-radius:12px;margin:22px 0}.auth-tabs button{border:0;padding:11px;border-radius:9px;background:transparent;font-weight:700;cursor:pointer;color:var(--muted)}.auth-tabs button.active{background:white;color:var(--blue);box-shadow:0 2px 8px #183b7514}.field{display:grid;gap:7px;margin:14px 0}.field label{font-size:13px;font-weight:700}.field input{width:100%;padding:13px;border:1px solid var(--line);border-radius:10px;font:inherit}.auth-status{font-size:13px;line-height:1.6;padding:12px;border-radius:10px;background:#f4f7fc;color:#5d6d86;margin:14px 0}.auth-status.error{background:#fff1f1;color:#a33}.auth-status.ok{background:#ecfaf3;color:#18744e}.auth-links{display:flex;justify-content:space-between;gap:12px;margin-top:14px;font-size:12px;color:var(--blue)}.auth-links button{border:0;background:none;color:var(--blue);cursor:pointer;font:inherit}.small-note{font-size:11px!important}.hidden{display:none!important}
+</style></head><body>
+<header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">N</span><span>NT <b>QUIZ</b></span></a><a href="profile.html">Profilga qaytish</a></header>
+<main class="auth-wrap"><section class="auth-card"><span class="eyebrow">NT QUIZ ACCOUNT</span><h1>Hisobingizga xush kelibsiz</h1><p>Test natijalaringizni saqlash uchun ro‘yxatdan o‘ting yoki hisobingizga kiring.</p>
+<div class="auth-tabs"><button id="tabLogin" class="active" type="button">Kirish</button><button id="tabSignup" type="button">Ro‘yxatdan o‘tish</button></div>
+<form id="authForm">
+<div class="field" id="nameField"><label for="displayName">Ismingiz</label><input id="displayName" maxlength="40" autocomplete="name" placeholder="Ismingiz"></div>
+<div class="field"><label for="email">Elektron pochta</label><input id="email" type="email" required autocomplete="email" placeholder="email@example.com"></div>
+<div class="field"><label for="password">Parol</label><input id="password" type="password" required minlength="8" autocomplete="current-password" placeholder="Kamida 8 ta belgi"></div>
+<button class="btn btn-primary full-width" id="submitBtn" type="submit">Kirish</button></form>
+<div class="auth-links"><button id="forgotBtn" type="button">Parolni unutdingizmi?</button><a href="index.html">Bosh sahifa</a></div>
+<div class="auth-status" id="status" role="status">Hisob tizimini yoqish uchun Supabase loyihasi sozlanishi kerak. Hozircha bu sahifa ulanishga tayyor.</div>
+<p class="small-note subtle">Xavfsizlik: bu loyihaga hech qachon maxfiy service_role kalitini joylamang. Haqiqiy akkaunt yaratishdan oldin ota-ona yoki vasiy bilan maslahat qiling.</p>
+</section></main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="auth.js"></script></body></html>

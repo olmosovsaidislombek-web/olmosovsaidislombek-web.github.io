@@ -70,7 +70,7 @@ async function verifyTelegramInitData(initData: string, botToken: string) {
     .join("\n");
 
   // Telegram's bot-token validation: HMAC key "WebAppData", message is the bot token.
-  const secretKey = await hmacSha256(encoder.encode("WebAppData"), botToken);
+  const secretKey = await hmacSha256(encoder.encode(botToken), "WebAppData");
   const calculatedHash = toHex(await hmacSha256(secretKey, dataCheckString));
   if (!safeEqualHex(calculatedHash.toLowerCase(), suppliedHash.toLowerCase())) {
     throw new Error("Telegram imzosi tasdiqlanmadi. Bot tokeni va Mini App sozlamasini tekshiring.");

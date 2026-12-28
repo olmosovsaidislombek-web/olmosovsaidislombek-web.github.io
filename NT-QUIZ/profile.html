@@ -23,15 +23,28 @@
 <section class="profile-head"><span class="eyebrow">SHAXSIY KABINET</span><h1>Mening profilim</h1><p>NT QUIZ'dagi o‘quv faoliyatingiz va natijalaringiz uchun shaxsiy sahifa.</p></section>
 <section class="profile-card">
 <div class="profile-top"><div class="profile-icon">👤</div><div><h2 id="displayName">Mehmon foydalanuvchi</h2><span class="subtle" id="accountState">Demo profil · hisob ochilmagan</span></div></div>
-<a class="btn btn-primary" style="margin-top:18px" href="auth.html">Kirish / Ro‘yxatdan o‘tish →</a>
+<a class="btn btn-primary" id="telegramRegisterLink" style="margin-top:18px" href="auth.html">Telegram orqali ro‘yxatdan o‘tish →</a>
 <div class="profile-stats"><div class="stat"><b>0 XP</b><span>Jami tajriba</span></div><div class="stat"><b>0</b><span>Yechilgan testlar</span></div><div class="stat"><b>FREE</b><span>Obuna turi</span></div></div>
 </section>
-<section class="profile-card"><h2 style="font:800 20px Manrope;margin-bottom:6px">Profil nomi</h2><p class="subtle">Hozircha bu nom faqat shu brauzerda saqlanadi.</p>
+<section class="profile-card"><h2 style="font:800 20px Manrope;margin-bottom:6px">Profil nomi</h2><p class="subtle">Ko‘rinadigan ism shu qurilmada saqlanadi. Telegram akkauntingiz serverda imzo tekshirilgach qayd etiladi.</p>
 <form class="profile-form" id="profileForm"><label for="nickname">Ko‘rinadigan ism</label><input id="nickname" maxlength="30" placeholder="Ismingizni kiriting" autocomplete="nickname"><button class="btn btn-primary" type="submit">Ismni saqlash</button></form>
 </section>
-<p class="info"><strong>Muhim:</strong> Bu foydalanuvchi kabinetining dastlabki ko‘rinishi. Hozircha haqiqiy ro‘yxatdan o‘tish, login/parol, bulutda saqlash va qurilmalararo sinxronlash mavjud emas. Xavfsiz hisob tizimi keyingi bosqichda server orqali ulanadi. Bu sahifaga parol yoki maxfiy ma’lumot kiritmang.</p>
+<p class="info"><strong>Muhim:</strong> Telegram orqali ro‘yxatdan o‘tish serverda Telegram imzosi tekshirilgandan keyin amalga oshadi. Profil nomi hozircha ushbu qurilmada saqlanadi. Test natijalari, ballar va obuna huquqlarini qurilmalararo xavfsiz sinxronlash keyingi bosqichda serverga ulanadi.</p>
 </main>
+<script src="https://telegram.org/js/telegram-web-app.js?65"></script>
 <script>
+const telegramApp=window.Telegram?.WebApp;
+if(telegramApp){telegramApp.ready();telegramApp.expand();}
+let telegramUser=null;
+try{telegramUser=JSON.parse(sessionStorage.getItem("ntQuizTelegramUser")||"null");}catch{}
+const accountState=document.getElementById("accountState");
+const registerLink=document.getElementById("telegramRegisterLink");
+if(telegramUser&&telegramUser.id&&telegramUser.first_name){
+  const fullName=[telegramUser.first_name,telegramUser.last_name].filter(Boolean).join(" ");
+  document.getElementById("displayName").textContent=fullName;
+  accountState.textContent="Telegram orqali tasdiqlandi"+(telegramUser.username?" · @"+telegramUser.username:"");
+  if(registerLink)registerLink.classList.add("hidden");
+}
 const key="ntQuizDisplayName";
 const input=document.getElementById("nickname");
 const title=document.getElementById("displayName");

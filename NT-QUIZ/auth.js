@@ -1,46 +1,65 @@
-// NT QUIZ authentication — Supabase browser client.
-// Only the Project URL and publishable key belong here.
-// NEVER put a service_role or secret key in browser code.
+// NT QUIZ — Telegram Mini App registration.
+// The Telegram initData is verified on the Supabase Edge Function.
+// Never trust initDataUnsafe for authentication and never expose bot/service keys here.
 const SUPABASE_URL = "https://kuzdabpjjqortwwovmgq.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_M5a4uEAeDvgbd-sw47AnJw_QPYAS2Kw";
-const configured = SUPABASE_URL.startsWith("https://") && !SUPABASE_ANON_KEY.includes("_HERE");
-const client = configured && window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
-const $ = id => document.getElementById(id);
-let mode = "login";
-function message(text, type="") { $("status").textContent=text; $("status").className="auth-status "+type; }
-function setMode(next) {
- mode=next; $("tabLogin").classList.toggle("active",mode==="login"); $("tabSignup").classList.toggle("active",mode==="signup");
- $("nameField").classList.toggle("hidden",mode!=="signup"); $("submitBtn").textContent=mode==="login"?"Kirish":"Hisob yaratish";
- $("password").autocomplete=mode==="login"?"current-password":"new-password";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_M5a4uEAeDvgbd-sw47AnJw_QPYAS2Kw";
+const TELEGRAM_AUTH_FUNCTION = "telegram-auth";
+
+const statusEl = document.getElementById("status");
+const loginButton = document.getElementById("telegramLoginBtn");
+const telegramApp = window.Telegram?.WebApp;
+
+function showStatus(text, type = "") {
+  statusEl.textContent = text;
+  statusEl.className = "auth-status " + type;
 }
-$("tabLogin").addEventListener("click",()=>setMode("login"));
-$("tabSignup").addEventListener("click",()=>setMode("signup"));
-$("authForm").addEventListener("submit",async e=>{
- e.preventDefault();
- if(!client){message("Supabase bilan ulanish amalga oshmadi. Sahifani yangilang yoki sozlamalarni tekshiring.","error");return;}
- const email=$("email").value.trim(), password=$("password").value, name=$("displayName").value.trim();
- if(password.length<8){message("Parol kamida 8 ta belgidan iborat bo‘lsin.","error");return;}
- $("submitBtn").disabled=true; message("Tekshirilmoqda...");
- try {
-  if(mode==="signup"){
-   const {data,error}=await client.auth.signUp({email,password,options:{data:{display_name:name}}});
-   if(error) throw error;
-   message(data.session?"Hisob yaratildi! Endi profilingizga o‘tishingiz mumkin.":"Tasdiqlash xabari emailingizga yuborildi. Emailni tekshiring.","ok");
-  } else {
-   const {data,error}=await client.auth.signInWithPassword({email,password});
-   if(error) throw error;
-   message("Muvaffaqiyatli kirdingiz. Profilga yo‘naltirilmoqda...","ok");
-   setTimeout(()=>location.href="profile.html",700);
+
+if (telegramApp) {
+  telegramApp.ready();
+  telegramApp.expand();
+}
+
+if (!telegramApp || !telegramApp.initData) {
+  loginButton.disabled = true;
+  showStatus("Bu sahifa Telegram Mini App ichida ochilmagan. @NTQuizProBot botiga qayting va Menu → NT QUIZ tugmasi orqali oching.", "error");
+} else {
+  showStatus("Telegram akkauntingizni tasdiqlashga tayyor. Davom etish tugmasini bosing.");
+}
+
+loginButton.addEventListener("click", async () => {
+  const initData = telegramApp?.initData;
+  if (!initData) {
+    showStatus("Telegram tasdiqlash ma’lumoti topilmadi. Mini App’ni bot menyusidan qayta oching.", "error");
+    return;
   }
- } catch(err){message(err.message||"Xatolik yuz berdi. Qayta urinib ko‘ring.","error");}
- finally{$("submitBtn").disabled=false;}
+
+  loginButton.disabled = true;
+  showStatus("Telegram akkauntingiz tekshirilmoqda…");
+
+  try {
+    const response = await fetch(`${SUPABASE_URL}/functions/v1/${TELEGRAM_AUTH_FUNCTION}`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "apikey": SUPABASE_PUBLISHABLE_KEY
+      },
+      body: JSON.stringify({ initData })
+    });
+
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok || !result.ok || !result.user) {
+      throw new Error(result.error || "Telegram orqali ro‘yxatdan o‘tish amalga oshmadi. Server sozlamalarini tekshiring.");
+    }
+
+    // This is a display cache only. Server-side actions must verify fresh Telegram initData again.
+    sessionStorage.setItem("ntQuizTelegramUser", JSON.stringify(result.user));
+    showStatus("Muvaffaqiyatli ro‘yxatdan o‘tdingiz! Profil ochilmoqda…", "ok");
+
+    if (telegramApp.HapticFeedback) telegramApp.HapticFeedback.notificationOccurred("success");
+    window.location.assign("profile.html");
+  } catch (error) {
+    console.error("Telegram registration error:", error);
+    showStatus(error.message || "Ulanishda xatolik yuz berdi. Keyinroq qayta urinib ko‘ring.", "error");
+    loginButton.disabled = false;
+  }
 });
-$("forgotBtn").addEventListener("click",async()=>{
- if(!client){message("Supabase ulanishini tekshirish kerak.","error");return;}
- const email=$("email").value.trim();if(!email){message("Avval email manzilingizni kiriting.","error");return;}
- const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});
- message(error?error.message:"Parolni tiklash havolasi emailingizga yuborildi.",error?"error":"ok");
-});
-if(!client) message("Supabase bilan ulanish amalga oshmadi. Sozlamalarni tekshiring.");
-else message("Supabase ulandi. Hisob yaratish yoki tizimga kirishni tanlang.","ok");
-setMode("login");

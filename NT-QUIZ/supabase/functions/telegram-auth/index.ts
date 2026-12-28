@@ -155,14 +155,20 @@ Deno.serve(async (request: Request) => {
     const initData = typeof body?.initData === "string" ? body.initData : "";
     const user = await verifyTelegramInitData(initData, botToken);
 
+    const dbHeaders: Record<string, string> = {
+      "apikey": serviceRoleKey,
+      "Content-Type": "application/json",
+      "Prefer": "resolution=merge-duplicates,return=representation"
+    };
+    // Legacy service_role values are JWTs and need Authorization.
+    // Modern sb_secret_* keys must be sent only as apikey, not as Bearer JWTs.
+    if (!serviceRoleKey.startsWith("sb_secret_")) {
+      dbHeaders["Authorization"] = `Bearer ${serviceRoleKey}`;
+    }
+
     const dbResponse = await fetch(`${supabaseUrl}/rest/v1/telegram_users?on_conflict=telegram_id`, {
       method: "POST",
-      headers: {
-        "apikey": serviceRoleKey,
-        "Authorization": `Bearer ${serviceRoleKey}`,
-        "Content-Type": "application/json",
-        "Prefer": "resolution=merge-duplicates,return=representation"
-      },
+      headers: dbHeaders,
       body: JSON.stringify([{
         ...user,
         updated_at: new Date().toISOString()

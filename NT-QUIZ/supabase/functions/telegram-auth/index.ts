@@ -138,7 +138,14 @@ Deno.serve(async (request: Request) => {
   try {
     const botToken = Deno.env.get("TELEGRAM_BOT_TOKEN");
     const supabaseUrl = Deno.env.get("SUPABASE_URL");
-    const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+    const secretKeysRaw = Deno.env.get("SUPABASE_SECRET_KEYS");
+    let serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+
+    // Prefer the current Supabase secret-key environment map; fall back to the legacy service-role variable.
+    if (secretKeysRaw) {
+      const secretKeys = JSON.parse(secretKeysRaw);
+      serviceRoleKey = secretKeys.default || serviceRoleKey;
+    }
 
     if (!botToken || !supabaseUrl || !serviceRoleKey) {
       throw new Error("Server sozlamalari to‘liq emas: TELEGRAM_BOT_TOKEN yoki SUPABASE_SERVICE_ROLE_KEY secretini tekshiring.");
